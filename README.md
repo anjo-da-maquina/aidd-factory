@@ -1,11 +1,11 @@
 # aidd-factory(製造ライン)
 
-人間の依頼文から、**要求の分解 → 設計書 → 動くシステム**を作る AI の仕組み。作ったものは検品所(`anjo-da-maquina/aidd`)が検品し、検品対象として `anjo-da-maquina/aidd-targets` に置かれる。
+人間の依頼文から、**要求の分解 → 設計書 → 動くシステム**を作る AI の仕組み。作ったものは検品所(`anjo-da-maquina/aidd-inspection`)が検品し、検品対象として `anjo-da-maquina/aidd-targets` に置かれる。
 
 ```
 人間の依頼 → [製造ライン(このリポジトリ)] → requirements.yaml / design.yaml / app/
                                               ↓
-                          検品所(aidd): 設計審査 → 実機検品 → 合否
+                          検品所(aidd-inspection): 設計審査 → 実機検品 → 合否
 ```
 
 ## 第三者性のための決まり
@@ -23,4 +23,4 @@
 ## 使い方
 1. `requests/<名前>.md` に依頼文を置く。
 2. 別セッションで、このリポジトリを開き、`CLAUDE.md` に従って `output/<名前>/` に成果物を作らせる。
-3. 成果物を `aidd-targets` に移し、検品所(`aidd`)の `gate1`(設計審査)・`gate2`(実機検品)を回す。
+3. 成果物を `aidd-targets` に移し、検品所(`aidd-inspection`)の `gate1`(設計審査)・`gate2`(実機検品)を回す。
